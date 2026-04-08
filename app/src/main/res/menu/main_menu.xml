@@ -2,28 +2,20 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
-        android:id="@+id/action_about_app"
-        android:title="About App" />
+        android:id="@+id/action_my_orders"
+        android:title="My Orders" />
 
     <item
         android:id="@+id/action_about_us"
         android:title="About Us" />
 
     <item
-        android:id="@+id/action_team_details"
-        android:title="Team Details" />
+        android:id="@+id/action_services"
+        android:title="Our Services" />
 
     <item
-        android:id="@+id/action_team_members"
-        android:title="Team Members" />
-
-    <item
-        android:id="@+id/action_project_description"
-        android:title="Project Description" />
-
-    <item
-        android:id="@+id/action_logout"
-        android:title="Logout" />
+        android:id="@+id/action_contact"
+        android:title="Contact Us" />
 
     <item
         android:id="@+id/action_exit"

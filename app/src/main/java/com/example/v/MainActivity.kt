@@ -72,9 +72,21 @@ class MainActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
 
         return when (item.itemId) {
+            R.id.action_my_orders -> {
+                startActivity(Intent(this, OrdersActivity::class.java))
+                true
+            }
+            R.id.action_about_us -> {
+                startActivity(Intent(this, AboutUsActivity::class.java))
+                true
+            }
+            R.id.action_services -> {
+                // Future services page
+                true
+            }
 
-            R.id.action_logout -> {
-                Toast.makeText(this, "Logged Out", Toast.LENGTH_SHORT).show()
+            R.id.action_contact -> {
+                startActivity(Intent(this, ContactActivity::class.java))
                 true
             }
 

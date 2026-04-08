@@ -22,6 +22,10 @@ class PaymentActivity : AppCompatActivity() {
         val selectButton: Button = findViewById(R.id.buttonSelectDateTime)
         selectedText = findViewById(R.id.textViewSelectedDateTime)
 
+        val totalPrice = intent.getIntExtra("totalPrice", 0)
+        val totalItems = intent.getIntExtra("totalItems", 0)
+        val itemNames = intent.getStringExtra("itemNames") ?: ""
+
         selectButton.setOnClickListener {
             openDatePicker()
         }
@@ -32,6 +36,10 @@ class PaymentActivity : AppCompatActivity() {
                 selectedText.text = "Please select delivery date & time!"
                 return@setOnClickListener
             }
+
+            // Save to SQLite
+            val dbHelper = DatabaseHelper(this)
+            dbHelper.addOrder(itemNames, totalItems, totalPrice, selectedDateTime)
 
             val intent = Intent(this, OrderPlacedActivity::class.java)
             intent.putExtra("deliveryDateTime", selectedDateTime)

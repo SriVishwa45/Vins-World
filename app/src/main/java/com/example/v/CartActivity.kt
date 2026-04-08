@@ -23,6 +23,10 @@ class CartActivity : AppCompatActivity() {
 
     private lateinit var totalItemsText: TextView
     private lateinit var totalPriceText: TextView
+    
+    private var totalItems = 0
+    private var totalPrice = 0
+    private var itemNames = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,13 +57,13 @@ class CartActivity : AppCompatActivity() {
         recyclerView.adapter = cartAdapter
 
         // 🔹 Calculate total items and price
-        var totalItems = 0
-        var totalPrice = 0
-
+        val nameList = mutableListOf<String>()
         for (item in cartItems) {
             totalItems += item.quantity
             totalPrice += item.quantity * item.price
+            nameList.add("${item.name} (${item.quantity})")
         }
+        itemNames = nameList.joinToString(", ")
 
         totalItemsText.text = "Items: $totalItems"
         totalPriceText.text = "Total: ₹$totalPrice"
@@ -85,6 +89,9 @@ class CartActivity : AppCompatActivity() {
                     progressBar.visibility = View.GONE
 
                     val intent = Intent(this, PaymentActivity::class.java)
+                    intent.putExtra("totalPrice", totalPrice)
+                    intent.putExtra("totalItems", totalItems)
+                    intent.putExtra("itemNames", itemNames)
                     startActivity(intent)
 
                 }, 2000)
